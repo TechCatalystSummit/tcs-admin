@@ -34,7 +34,7 @@ export function PaymentsTable({ payments }: { payments: Payment[] }) {
         accessorKey: "tier",
         header: "Tier",
         cell: ({ row }) => (
-          <Badge variant={row.original.tier === "executive" ? "gold" : "tier"}>
+          <Badge variant={row.original.tier === "inner_circle" ? "gold" : "tier"}>
             {formatTier(row.original.tier)}
           </Badge>
         ),

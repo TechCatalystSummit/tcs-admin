@@ -2,7 +2,7 @@ import type { AdminMember, ApprovalRequest, MemberStatus, MemberTier } from "../
 import type { ApiProfile } from "./types";
 
 function toTier(tier?: string): MemberTier {
-  const valid: MemberTier[] = ["community", "builder", "executive", "partner", "legacy"];
+  const valid: MemberTier[] = ["community", "member", "inner_circle", "founders_table"];
   if (tier && valid.includes(tier as MemberTier)) return tier as MemberTier;
   return "community";
 }

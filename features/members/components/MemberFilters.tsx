@@ -7,7 +7,7 @@ import { useTableFilters } from "@/shared/hooks/useTableFilters";
 import { useEffect, useMemo, useState } from "react";
 import { useMembersStore } from "../store/useMembersStore";
 
-const tiers = ["", "community", "builder", "executive", "partner", "legacy"];
+const tiers = ["", "community", "member", "inner_circle", "founders_table"];
 const roles = ["", "CEO", "CTO", "Founder", "VP Engineering", "Investor", "Product Lead"];
 const statuses = ["", "active", "pending", "suspended"];
 

@@ -13,10 +13,9 @@ const FUNNEL_COLORS = ["#888899", "#1A73E8", "#0DCAF0", "#0D9E75", "#D0A84A"];
 
 const TIER_COLORS: Record<string, string> = {
   community: "#888899",
-  builder: "#1A73E8",
-  executive: "#D0A84A",
-  partner: "#6B3AC9",
-  legacy: "#0D9E75",
+  member: "#1A73E8",
+  inner_circle: "#D0A84A",
+  founders_table: "#6B3AC9",
 };
 
 const tierLabelById = Object.fromEntries(TIERS.map((t) => [t.id, t.label]));

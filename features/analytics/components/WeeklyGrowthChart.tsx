@@ -29,9 +29,9 @@ export function WeeklyGrowthChart() {
             <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #E8E8EB", fontSize: 12 }} />
             <Legend wrapperStyle={{ fontSize: 10 }} />
             <Bar dataKey="community" stackId="a" fill="#888899" radius={[0, 0, 0, 0]} />
-            <Bar dataKey="builder" stackId="a" fill="#1A73E8" />
-            <Bar dataKey="executive" stackId="a" fill="#D0A84A" />
-            <Bar dataKey="partner" stackId="a" fill="#6B3AC9" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="member" name="TCS Member" stackId="a" fill="#1A73E8" />
+            <Bar dataKey="inner_circle" name="Inner Circle" stackId="a" fill="#D0A84A" />
+            <Bar dataKey="founders_table" name="Founders Table" stackId="a" fill="#6B3AC9" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

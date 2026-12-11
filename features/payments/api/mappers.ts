@@ -28,7 +28,7 @@ export function mapApiPayment(p: ApiPayment): Payment {
     memberName: p.description?.split(" ")[0] ?? "Member",
     memberEmail: "",
     amount: (p.amountCents ?? 0) / 100,
-    tier: "builder" as TierId,
+    tier: "member" as TierId,
     status: statusMap[p.status] ?? "pending",
     method: "card",
     paidAt: p.createdAt,

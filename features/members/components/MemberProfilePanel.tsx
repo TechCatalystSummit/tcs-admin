@@ -44,7 +44,7 @@ export function MemberProfilePanel({
             name={member.name}
             src={member.photoUrl}
             size="lg"
-            executive={member.tier === "executive"}
+            executive={member.tier === "inner_circle" || member.tier === "founders_table"}
           />
           <div>
             <h2 className="text-xl font-bold text-ink">{member.name}</h2>

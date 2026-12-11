@@ -78,7 +78,7 @@ export function MembersTable() {
             className="flex items-center gap-3 text-left hover:opacity-80"
             onClick={() => openMemberSheet(row.original.id)}
           >
-            <Avatar name={row.original.name} size="sm" executive={row.original.tier === "executive"} />
+            <Avatar name={row.original.name} size="sm" executive={row.original.tier === "inner_circle" || row.original.tier === "founders_table"} />
             <div>
               <p className="font-medium">{row.original.name}</p>
               <p className="text-xs text-muted">{row.original.email}</p>

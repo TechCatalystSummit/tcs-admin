@@ -1,25 +1,32 @@
 import { TIERS } from "@/core/constants/tiers";
 import { apiFetch } from "@/shared/lib/api/client";
-import { useQuery } from "@tanstack/react-query";
+import { showMutationError } from "@/shared/lib/api/handleApiError";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 export interface ApiMembershipTier {
   id: string;
   name: string;
   annualPrice: number;
-  maxIntros?: number;
+  maxIntros?: number | null;
   dinnerCredits?: number;
   hasDealRoom?: boolean;
   hasConcierge?: boolean;
   hasSponsorVisibility?: boolean;
   features?: string[];
   sortOrder?: number;
+  isAvailable?: boolean;
 }
 
 export interface TierPricingRow {
+  /** Tier name (community, member, …). */
   id: string;
+  /** DB uuid; null for static fallback rows. */
+  tierId: string | null;
   label: string;
-  monthly: number;
+  /** Whole dollars per year. */
   annual: number;
+  available: boolean;
   features: string[];
 }
 
@@ -28,7 +35,6 @@ export const tierKeys = {
 };
 
 function mapApiTier(t: ApiMembershipTier): TierPricingRow {
-  const annual = (t.annualPrice ?? 0) / 100;
   const featureList = t.features?.length
     ? t.features
     : [
@@ -43,9 +49,10 @@ function mapApiTier(t: ApiMembershipTier): TierPricingRow {
 
   return {
     id: t.name,
-    label: staticTier?.label ?? t.name.charAt(0).toUpperCase() + t.name.slice(1),
-    monthly: annual > 0 ? Math.round(annual / 12) : 0,
-    annual,
+    tierId: t.id,
+    label: staticTier?.label ?? t.name,
+    annual: (t.annualPrice ?? 0) / 100,
+    available: t.isAvailable ?? true,
     features: featureList.length > 0 ? featureList : [...(staticTier?.features ?? [])],
   };
 }
@@ -53,9 +60,10 @@ function mapApiTier(t: ApiMembershipTier): TierPricingRow {
 function staticTierRows(): TierPricingRow[] {
   return TIERS.map((t) => ({
     id: t.id,
+    tierId: null,
     label: t.label,
-    monthly: t.price,
     annual: t.annualPrice,
+    available: t.available,
     features: [...t.features],
   }));
 }
@@ -78,5 +86,20 @@ export function useMembershipTiers() {
         return { rows: staticTierRows(), fromApi: false, apiFailed: true, error };
       }
     },
+  });
+}
+
+/** Open or close a tier for sale in the app (price itself lives in Stripe). */
+export function useSetTierAvailability() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ tierId, isAvailable }: { tierId: string; isAvailable: boolean }) => {
+      await apiFetch(`/api/membership/tiers/${tierId}`, { method: "PATCH", body: { isAvailable } });
+    },
+    onSuccess: (_data, { isAvailable }) => {
+      void qc.invalidateQueries({ queryKey: tierKeys.all });
+      toast.success(isAvailable ? "Tier opened for sale" : "Tier set to Coming soon");
+    },
+    onError: showMutationError,
   });
 }

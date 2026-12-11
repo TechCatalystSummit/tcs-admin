@@ -66,7 +66,7 @@ function OfferingForm({
     initial?.tagVariant ?? "blue",
   );
   const [tierRequirement, setTierRequirement] = useState(
-    initial?.tierRequirement ?? "builder",
+    initial?.tierRequirement ?? "member",
   );
   const [seatsTotal, setSeatsTotal] = useState(initial?.seatsTotal ?? 8);
   const [seatsAvailable, setSeatsAvailable] = useState(initial?.seatsAvailable ?? 8);
@@ -161,7 +161,7 @@ function OfferingForm({
         label="Tier requirement"
         value={tierRequirement}
         onChange={(e) => setTierRequirement(e.target.value)}
-        placeholder="builder, executive, …"
+        placeholder="member, inner_circle, founders_table"
       />
       <div className="grid grid-cols-2 gap-3">
         <Input

@@ -92,7 +92,7 @@ export const handlers = [
           email: "jane@example.com",
           isApproved: true,
           createdAt: "2025-01-15T10:00:00.000Z",
-          tier: "builder",
+          tier: "member",
         },
       ],
       meta: { page: 1, perPage: 25, total: 1 },
@@ -104,8 +104,9 @@ export const handlers = [
       data: [
         {
           id: "t1",
-          name: "builder",
-          annualPrice: 99900,
+          name: "member",
+          annualPrice: 120000,
+          isAvailable: true,
           maxIntros: 10,
           dinnerCredits: 0,
           features: [],

@@ -174,14 +174,14 @@ export const mockDinnerRequests: DinnerRequest[] = [
 ];
 
 export const mockCreditLedger: CreditRecord[] = [
-  { memberId: "usr_001", memberName: "Sarah Chen", memberEmail: "sarah@example.com", tier: "executive", balance: 4, used: 2, expiresAt: "2026-12-31" },
-  { memberId: "usr_002", memberName: "Marcus Webb", memberEmail: "marcus@example.com", tier: "executive", balance: 2, used: 4, expiresAt: "2026-12-31" },
-  { memberId: "usr_003", memberName: "Elena Rodriguez", memberEmail: "elena@example.com", tier: "executive", balance: 6, used: 0, expiresAt: "2026-12-31" },
-  { memberId: "usr_007", memberName: "Lisa Thompson", memberEmail: "lisa@example.com", tier: "executive", balance: 3, used: 3, expiresAt: "2026-12-31" },
-  { memberId: "usr_009", memberName: "Nina Foster", memberEmail: "nina@example.com", tier: "executive", balance: 1, used: 5, expiresAt: "2026-12-31" },
-  { memberId: "usr_011", memberName: "Amy Liu", memberEmail: "amy@example.com", tier: "executive", balance: 5, used: 1, expiresAt: "2026-12-31" },
-  { memberId: "usr_013", memberName: "Priya Sharma", memberEmail: "priya@example.com", tier: "executive", balance: 2, used: 2, expiresAt: "2026-12-31" },
-  { memberId: "usr_015", memberName: "Morgan Lee", memberEmail: "morgan@example.com", tier: "executive", balance: 4, used: 0, expiresAt: "2026-12-31" },
-  { memberId: "usr_019", memberName: "Daniel Cho", memberEmail: "daniel@example.com", tier: "builder", balance: 2, used: 1, expiresAt: "2026-09-30" },
-  { memberId: "usr_021", memberName: "Rachel Green", memberEmail: "rachel@example.com", tier: "builder", balance: 0, used: 2, expiresAt: "2026-09-30" },
+  { memberId: "usr_001", memberName: "Sarah Chen", memberEmail: "sarah@example.com", tier: "inner_circle", balance: 4, used: 2, expiresAt: "2026-12-31" },
+  { memberId: "usr_002", memberName: "Marcus Webb", memberEmail: "marcus@example.com", tier: "inner_circle", balance: 2, used: 4, expiresAt: "2026-12-31" },
+  { memberId: "usr_003", memberName: "Elena Rodriguez", memberEmail: "elena@example.com", tier: "inner_circle", balance: 6, used: 0, expiresAt: "2026-12-31" },
+  { memberId: "usr_007", memberName: "Lisa Thompson", memberEmail: "lisa@example.com", tier: "inner_circle", balance: 3, used: 3, expiresAt: "2026-12-31" },
+  { memberId: "usr_009", memberName: "Nina Foster", memberEmail: "nina@example.com", tier: "inner_circle", balance: 1, used: 5, expiresAt: "2026-12-31" },
+  { memberId: "usr_011", memberName: "Amy Liu", memberEmail: "amy@example.com", tier: "inner_circle", balance: 5, used: 1, expiresAt: "2026-12-31" },
+  { memberId: "usr_013", memberName: "Priya Sharma", memberEmail: "priya@example.com", tier: "inner_circle", balance: 2, used: 2, expiresAt: "2026-12-31" },
+  { memberId: "usr_015", memberName: "Morgan Lee", memberEmail: "morgan@example.com", tier: "inner_circle", balance: 4, used: 0, expiresAt: "2026-12-31" },
+  { memberId: "usr_019", memberName: "Daniel Cho", memberEmail: "daniel@example.com", tier: "member", balance: 2, used: 1, expiresAt: "2026-09-30" },
+  { memberId: "usr_021", memberName: "Rachel Green", memberEmail: "rachel@example.com", tier: "member", balance: 0, used: 2, expiresAt: "2026-09-30" },
 ];

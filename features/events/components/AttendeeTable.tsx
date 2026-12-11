@@ -16,7 +16,7 @@ export function AttendeeTable({ attendees }: { attendees: EventAttendee[] }) {
         header: "Name",
         cell: ({ row }) => (
           <div className="flex items-center gap-3">
-            <Avatar name={row.original.name} size="sm" executive={row.original.tier === "executive"} />
+            <Avatar name={row.original.name} size="sm" executive={row.original.tier === "inner_circle" || row.original.tier === "founders_table"} />
             <div>
               <p className="font-medium">{row.original.name}</p>
               <p className="text-xs text-muted">{row.original.email}</p>
@@ -28,7 +28,7 @@ export function AttendeeTable({ attendees }: { attendees: EventAttendee[] }) {
         accessorKey: "tier",
         header: "Tier",
         cell: ({ row }) => (
-          <Badge variant={row.original.tier === "executive" ? "tier" : "default"}>
+          <Badge variant={row.original.tier === "inner_circle" ? "tier" : "default"}>
             {formatTier(row.original.tier)}
           </Badge>
         ),

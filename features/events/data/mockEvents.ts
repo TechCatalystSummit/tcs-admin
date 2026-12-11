@@ -1,13 +1,13 @@
 import type { Event, EventAttendee, EventType } from "../types";
 
 const attendeeNames = [
-  ["Sarah Chen", "sarah@nexusventures.com", "executive"],
-  ["Marcus Webb", "marcus@apexcapital.com", "builder"],
+  ["Sarah Chen", "sarah@nexusventures.com", "inner_circle"],
+  ["Marcus Webb", "marcus@apexcapital.com", "member"],
   ["Elena Rodriguez", "elena@cloudscale.io", "community"],
-  ["James Park", "james@dataforge.ai", "executive"],
-  ["Aisha Patel", "aisha@pulseai.com", "builder"],
-  ["David Kim", "david@stellarlabs.com", "partner"],
-  ["Lisa Thompson", "lisa@horizonbio.com", "legacy"],
+  ["James Park", "james@dataforge.ai", "inner_circle"],
+  ["Aisha Patel", "aisha@pulseai.com", "member"],
+  ["David Kim", "david@stellarlabs.com", "founders_table"],
+  ["Lisa Thompson", "lisa@horizonbio.com", "founders_table"],
   ["Ryan O'Brien", "ryan@meridian.io", "community"],
 ] as const;
 
@@ -23,7 +23,7 @@ function makeAttendees(eventId: string, count: number, checkedIn: number): Event
       tier,
       rsvpStatus: i === count - 1 && count > 3 ? "no-show" : "confirmed",
       checkedInAt: isCheckedIn ? "2026-05-15T09:30:00" : undefined,
-      isVip: tier === "executive" || tier === "legacy",
+      isVip: tier === "inner_circle" || tier === "founders_table",
     };
   });
 }

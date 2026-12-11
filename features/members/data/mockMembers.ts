@@ -1,6 +1,6 @@
 import type { AdminMember, MemberTier } from "../types";
 
-const tiers: MemberTier[] = ["community", "builder", "executive", "partner", "legacy"];
+const tiers: MemberTier[] = ["community", "member", "inner_circle", "founders_table"];
 const cities = ["San Francisco, CA", "New York, NY", "Miami, FL", "Austin, TX", "Seattle, WA", "Boston, MA"];
 const roles = ["CEO", "CTO", "Founder", "VP Engineering", "Investor", "Product Lead"];
 const companies = ["Nexus Ventures", "Apex Capital", "CloudScale", "DataForge", "Pulse AI", "Meridian Health", "Stellar Labs", "Horizon Bio"];
@@ -27,7 +27,7 @@ function makeMember(i: number): AdminMember {
     eventsAttended: (i % 8) + 1,
     introsRequested: (i % 10) + 1,
     introsReceived: (i % 15) + 1,
-    mrr: tier === "executive" ? 833 : tier === "builder" ? 49 : 0,
+    mrr: tier === "inner_circle" ? 833 : tier === "member" ? 49 : 0,
     adminNotes: i % 5 === 0 ? "High-value member — prioritize intro requests." : undefined,
   };
 }

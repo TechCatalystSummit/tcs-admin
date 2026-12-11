@@ -1,5 +1,5 @@
 export type MemberStatus = "active" | "pending" | "suspended" | "declined";
-export type MemberTier = "community" | "builder" | "executive" | "partner" | "legacy";
+export type MemberTier = "community" | "member" | "inner_circle" | "founders_table";
 
 export interface AdminMember {
   id: string;

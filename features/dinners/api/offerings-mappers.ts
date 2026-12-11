@@ -45,7 +45,7 @@ export function offeringToCreateBody(data: Partial<DinnerOffering> & { title: st
     imageUrl: data.imageUrl,
     tagLabel: data.tagLabel ?? "",
     tagVariant: data.tagVariant ?? "blue",
-    tierRequirement: data.tierRequirement ?? "builder",
+    tierRequirement: data.tierRequirement ?? "member",
     seatsTotal: data.seatsTotal ?? 8,
     seatsAvailable: data.seatsAvailable ?? data.seatsTotal ?? 8,
     eventDate: data.eventDate,

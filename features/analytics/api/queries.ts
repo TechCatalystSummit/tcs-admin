@@ -23,9 +23,9 @@ export interface ApiAnalyticsSummary {
   weeklyGrowth: Array<{
     week: string;
     community: number;
-    builder: number;
-    executive: number;
-    partner: number;
+    member: number;
+    inner_circle: number;
+    founders_table: number;
   }>;
   funnel: Array<{ label: string; count: number }>;
   revenueByTier: Array<{ tier: string; valueCents: number }>;

@@ -18,7 +18,7 @@ describe("useMembershipTiers", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data?.fromApi).toBe(true);
-    expect(result.current.data?.rows[0]?.id).toBe("builder");
+    expect(result.current.data?.rows[0]?.id).toBe("member");
   });
 
   it("falls back to static tiers when API fails", async () => {

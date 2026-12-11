@@ -17,7 +17,7 @@ import { useMember } from "../api/queries";
 import type { MemberStatus, MemberTier } from "../types";
 
 const editMemberSchema = z.object({
-  tier: z.enum(["community", "builder", "executive", "partner", "legacy"]),
+  tier: z.enum(["community", "member", "inner_circle", "founders_table"]),
   status: z.enum(["active", "pending", "suspended", "declined"]),
   adminNotes: z.string().optional(),
 });

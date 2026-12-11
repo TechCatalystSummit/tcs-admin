@@ -72,10 +72,9 @@ export function PaymentFilters() {
         >
           <option value="">All</option>
           <option value="community">Community</option>
-          <option value="builder">Builder</option>
-          <option value="executive">Executive</option>
-          <option value="partner">Partner</option>
-          <option value="legacy">Legacy</option>
+          <option value="member">TCS Member</option>
+          <option value="inner_circle">Inner Circle</option>
+          <option value="founders_table">Founders Table</option>
         </select>
       </div>
       <div className="w-36">

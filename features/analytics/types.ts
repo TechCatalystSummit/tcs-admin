@@ -12,9 +12,9 @@ export interface AnalyticsKPIs {
 export interface WeeklyGrowthPoint {
   week: string;
   community: number;
-  builder: number;
-  executive: number;
-  partner: number;
+  member: number;
+  inner_circle: number;
+  founders_table: number;
 }
 
 export interface FunnelStep {

@@ -14,11 +14,11 @@ const baseProfile: ApiProfile = {
   isVerified: true,
   isApproved: true,
   createdAt: "2025-01-15T10:00:00.000Z",
-  tier: "builder",
+  tier: "member",
   membership: {
     id: "m1",
     status: "active",
-    tier: { id: "t1", name: "builder", annualPrice: 99900 },
+    tier: { id: "t1", name: "member", annualPrice: 99900 },
   },
 };
 
@@ -26,7 +26,7 @@ describe("member mappers", () => {
   it("maps profile to AdminMember", () => {
     const member = mapProfileToAdminMember(baseProfile);
     expect(member.name).toBe("Jane Doe");
-    expect(member.tier).toBe("builder");
+    expect(member.tier).toBe("member");
     expect(member.status).toBe("active");
     expect(member.mrr).toBe(83);
   });

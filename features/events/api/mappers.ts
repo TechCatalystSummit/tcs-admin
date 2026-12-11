@@ -112,7 +112,7 @@ export function mapApiAttendee(a: ApiEventAttendee): EventAttendee {
     "no-show": "no-show",
     no_show: "no-show",
   };
-  const validTiers: MemberTier[] = ["community", "builder", "executive", "partner", "legacy"];
+  const validTiers: MemberTier[] = ["community", "member", "inner_circle", "founders_table"];
   const tier = validTiers.includes(a.user.tier as MemberTier)
     ? (a.user.tier as MemberTier)
     : "community";
