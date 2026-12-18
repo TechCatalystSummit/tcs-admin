@@ -29,6 +29,8 @@ export interface ApiProfile {
   isVerified?: boolean;
   isApproved?: boolean;
   approvalNotes?: string | null;
+  /** Admin endpoints only: pending | approved | declined | suspended. */
+  approvalStatus?: string;
   createdAt?: string;
   updatedAt?: string;
   membership?: ApiMembership | null;

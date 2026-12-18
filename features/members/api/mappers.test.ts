@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveStatus, mapPendingToApproval, mapProfileToAdminMember } from "./mappers";
+import { deriveStatus, mapPendingToApproval, mapProfileToAdminMember, statusToApiPatch } from "./mappers";
 import type { ApiProfile } from "./types";
 
 const baseProfile: ApiProfile = {
@@ -39,5 +39,16 @@ describe("member mappers", () => {
     const approval = mapPendingToApproval({ ...baseProfile, isApproved: false });
     expect(approval.status).toBe("pending");
     expect(approval.memberId).toBe(baseProfile.id);
+  });
+});
+
+describe("suspension", () => {
+  it("reads a suspension from approvalStatus", () => {
+    expect(deriveStatus({ ...baseProfile, approvalStatus: "suspended" })).toBe("suspended");
+  });
+
+  it("sends suspended: true so the API actually blocks the account", () => {
+    expect(statusToApiPatch("suspended")).toEqual({ suspended: true });
+    expect(statusToApiPatch("active")).toEqual({ isApproved: true, suspended: false });
   });
 });

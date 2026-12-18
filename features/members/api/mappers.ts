@@ -8,6 +8,9 @@ function toTier(tier?: string): MemberTier {
 }
 
 export function deriveStatus(profile: ApiProfile): MemberStatus {
+  // approvalStatus comes from the admin endpoints and is the only place a suspension shows.
+  if (profile.approvalStatus === "suspended") return "suspended";
+  if (profile.approvalStatus === "declined") return "declined";
   if (profile.isApproved === false) return "pending";
   if (profile.membership?.status === "canceled") return "suspended";
   if (profile.membership?.status === "past_due") return "suspended";
@@ -60,15 +63,16 @@ export function mapPendingToApproval(profile: ApiProfile): ApprovalRequest {
   };
 }
 
-export function statusToApiPatch(status: MemberStatus): { isApproved?: boolean } {
+export function statusToApiPatch(status: MemberStatus): { isApproved?: boolean; suspended?: boolean } {
   switch (status) {
     case "active":
-      return { isApproved: true };
+      return { isApproved: true, suspended: false };
     case "pending":
     case "declined":
       return { isApproved: false };
     case "suspended":
-      return { isApproved: true };
+      // The API blocks a suspended account on every request (approval_status = suspended).
+      return { suspended: true };
     default:
       return {};
   }
