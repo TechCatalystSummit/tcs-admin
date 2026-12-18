@@ -20,7 +20,10 @@ test.describe("Moderation", () => {
     await page.goto("/moderation");
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("heading", { name: "Moderation" })).toBeVisible();
-    await expect(page.getByRole("tab", { name: /Opportunities/ })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /Reports/ })).toHaveAttribute("aria-selected", "true");
+    if (process.env.E2E_SHOT) await page.screenshot({ path: `${process.env.E2E_SHOT}-reports.png`, fullPage: true });
+    await page.getByRole("tab", { name: /Opportunities/ }).click();
+    await page.waitForLoadState("networkidle");
     if (process.env.E2E_SHOT) await page.screenshot({ path: `${process.env.E2E_SHOT}-opps.png`, fullPage: true });
     const reviewsTab = page.getByRole("tab", { name: /Tech reviews/ });
     await reviewsTab.click();

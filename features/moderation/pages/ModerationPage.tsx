@@ -3,8 +3,9 @@
 import { QueryBoundary } from "@/shared/components/data-display/QueryBoundary";
 import { PageHeader } from "@/shared/components/layout/PageHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/Tabs";
-import { usePendingOpportunities, usePendingReviews } from "../api/queries";
+import { useOpenReports, usePendingOpportunities, usePendingReviews } from "../api/queries";
 import { ModerationCard } from "../components/ModerationCard";
+import { ReportCard } from "../components/ReportCard";
 
 const label = (s: string | null | undefined) => (s ? s.replace(/_/g, " ") : "");
 const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(" · ");
@@ -22,6 +23,8 @@ function Field({ name, value }: { name: string; value: string | null }) {
 export default function ModerationPage() {
   const opps = usePendingOpportunities();
   const reviews = usePendingReviews();
+  const reports = useOpenReports();
+  const reportList = reports.data ?? [];
   const oppList = opps.data ?? [];
   const reviewList = reviews.data ?? [];
 
@@ -29,13 +32,32 @@ export default function ModerationPage() {
     <>
       <PageHeader
         title="Moderation"
-        subtitle="Member-posted opportunities and tech reviews waiting for approval"
+        subtitle="Member reports, plus opportunities and tech reviews waiting for approval"
       />
-      <Tabs defaultValue="opportunities">
+      <Tabs defaultValue="reports">
         <TabsList className="mb-6">
+          <TabsTrigger value="reports">Reports ({reportList.length})</TabsTrigger>
           <TabsTrigger value="opportunities">Opportunities ({oppList.length})</TabsTrigger>
           <TabsTrigger value="reviews">Tech reviews ({reviewList.length})</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="reports">
+          <QueryBoundary
+            isLoading={reports.isLoading}
+            isError={reports.isError}
+            error={reports.error}
+            onRetry={() => void reports.refetch()}
+            isEmpty={!reports.isLoading && !reports.isError && reportList.length === 0}
+            emptyTitle="No open reports"
+            emptyDescription="Reports must be reviewed within 24 hours (promised in the app's Terms)."
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {reportList.map((r) => (
+                <ReportCard key={r.id} report={r} />
+              ))}
+            </div>
+          </QueryBoundary>
+        </TabsContent>
 
         <TabsContent value="opportunities">
           <QueryBoundary

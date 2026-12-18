@@ -40,3 +40,23 @@ export interface PendingReview {
 }
 
 export type ModerationKind = "opportunity" | "review";
+
+export type ReportTargetType = "user" | "message" | "council_post" | "opportunity" | "review";
+
+export interface ContentReport {
+  id: string;
+  targetType: ReportTargetType;
+  targetId: string;
+  reason: "spam" | "harassment" | "inappropriate" | "fraud" | "other";
+  details: string | null;
+  status: "open" | "actioned" | "dismissed";
+  createdAt: string;
+  reporter: { id: string; name: string | null; email: string | null } | null;
+  target: {
+    exists: boolean;
+    text: string | null;
+    authorId: string | null;
+    authorName: string | null;
+    status: string | null;
+  };
+}

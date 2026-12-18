@@ -39,3 +39,33 @@ export function useModerate(kind: ModerationKind) {
     onError: showMutationError,
   });
 }
+
+export type ReportAction = "dismiss" | "remove" | "suspend";
+
+/**
+ * dismiss: close the report. remove: take the content down (API settles every report on it).
+ * suspend: block the author's account, then mark the report actioned.
+ */
+export function useReportAction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, action, authorId }: { id: string; action: ReportAction; authorId?: string | null }) => {
+      if (action === "suspend") {
+        if (!authorId) throw new Error("This report has no author to suspend.");
+        await apiFetch(`/api/members/${authorId}`, { method: "PATCH", body: { suspended: true } });
+      }
+      await apiFetch(`/api/moderation/reports/${id}`, {
+        method: "PATCH",
+        body: action === "dismiss" ? { status: "dismissed" } : { status: "actioned", removeContent: action === "remove" },
+      });
+    },
+    onSuccess: (_d, { action }) => {
+      void qc.invalidateQueries({ queryKey: moderationKeys.all });
+      void qc.invalidateQueries({ queryKey: ["members"] });
+      toast.success(
+        action === "dismiss" ? "Report dismissed" : action === "remove" ? "Content removed" : "Member suspended",
+      );
+    },
+    onError: showMutationError,
+  });
+}

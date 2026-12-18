@@ -60,7 +60,7 @@ export function AdminSidebar() {
       </div>
 
       <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-        {navItems.map((item) => {
+        {navItems.filter((item) => !item.superAdminOnly || user?.role === "super_admin").map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
           const hasChildren = item.children && item.children.length > 0;
