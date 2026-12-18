@@ -42,7 +42,7 @@ export const navItems: NavItem[] = [
     badge: null,
     children: [
       { label: "All Members", href: "/members" },
-      { label: "Approvals", href: "/members/approvals", badge: "47" },
+      { label: "Approvals", href: "/members/approvals" },
     ],
   },
   {

@@ -33,11 +33,14 @@ export interface ApiProfile {
   updatedAt?: string;
   membership?: ApiMembership | null;
   tier?: string;
+  /** Admin endpoints only. */
+  eventsCount?: number;
+  introsRequested?: number;
+  introsReceived?: number;
 }
 
 export interface MemberListParams {
   page?: number;
   perPage?: number;
   search?: string;
-  city?: string;
 }

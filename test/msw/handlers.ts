@@ -81,7 +81,7 @@ export const handlers = [
       meta: { page: 1, perPage: 100, total: 0 },
     }),
   ),
-  http.get(`${API}/api/members`, () =>
+  http.get(`${API}/api/members/admin`, () =>
     HttpResponse.json({
       success: true,
       data: [
@@ -93,6 +93,9 @@ export const handlers = [
           isApproved: true,
           createdAt: "2025-01-15T10:00:00.000Z",
           tier: "member",
+          eventsCount: 3,
+          introsRequested: 2,
+          introsReceived: 1,
         },
       ],
       meta: { page: 1, perPage: 25, total: 1 },

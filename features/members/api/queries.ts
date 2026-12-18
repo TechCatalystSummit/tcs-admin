@@ -14,12 +14,12 @@ export function useMembersList(params: MemberListParams = {}) {
   return useQuery({
     queryKey: memberKeys.list(params),
     queryFn: async () => {
-      const { data, meta } = await apiFetch<ApiProfile[]>("/api/members", {
+      // Admin list: every profile (pending, staff, hidden) with tier and activity counts.
+      const { data, meta } = await apiFetch<ApiProfile[]>("/api/members/admin", {
         params: {
           page: params.page ?? 1,
           perPage: params.perPage ?? 100,
           search: params.search,
-          city: params.city,
         },
       });
       return {

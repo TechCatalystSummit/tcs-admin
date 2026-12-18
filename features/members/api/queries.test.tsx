@@ -19,11 +19,12 @@ describe("useMembersList", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data?.members).toHaveLength(1);
     expect(result.current.data?.members[0]?.name).toBe("Jane Doe");
+    expect(result.current.data?.members[0]).toMatchObject({ tier: "member", eventsAttended: 3, introsRequested: 2 });
   });
 
   it("surfaces API errors", async () => {
     server.use(
-      http.get("http://localhost:4000/api/members", () =>
+      http.get("http://localhost:4000/api/members/admin", () =>
         HttpResponse.json(
           { success: false, error: { code: "INTERNAL_ERROR", message: "Server down" } },
           { status: 500 },

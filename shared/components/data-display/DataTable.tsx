@@ -56,7 +56,10 @@ export function DataTable<TData, TValue>({
                     key={header.id}
                     className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-hint"
                   >
-                    {header.isPlaceholder ? null : (
+                    {header.isPlaceholder ? null : !header.column.getCanSort() ? (
+                      // Unsortable headers (e.g. the select-all checkbox) must not sit inside a button.
+                      flexRender(header.column.columnDef.header, header.getContext())
+                    ) : (
                       <button
                         type="button"
                         className={cn(

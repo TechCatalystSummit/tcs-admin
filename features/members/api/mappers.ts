@@ -36,9 +36,9 @@ export function mapProfileToAdminMember(profile: ApiProfile): AdminMember {
     lookingFor: profile.lookingFor ?? [],
     canOffer: profile.canOffer ?? [],
     joinedAt: profile.createdAt ?? new Date().toISOString(),
-    eventsAttended: 0,
-    introsRequested: 0,
-    introsReceived: 0,
+    eventsAttended: profile.eventsCount ?? 0,
+    introsRequested: profile.introsRequested ?? 0,
+    introsReceived: profile.introsReceived ?? 0,
     mrr: annualPrice > 0 ? Math.round(annualPrice / 12 / 100) : 0,
     adminNotes: profile.approvalNotes ?? undefined,
   };
