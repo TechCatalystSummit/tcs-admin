@@ -39,12 +39,12 @@ describe("sponsor portal logins", () => {
     );
 
     const create = await renderHookWithClient(() => useCreateSponsorLogin("s1"));
-    await create.result.current.mutateAsync({ name: "Pat", email: "pat@acme.test", password: "longenough" });
+    await create.result.current.mutateAsync({ name: "Pat", email: "pat@acme.test", password: "longenough", role: "viewer" });
     const remove = await renderHookWithClient(() => useRemoveSponsorLogin("s1"));
     await remove.result.current.mutateAsync({ id: "u1", name: "Pat" });
 
     expect(calls).toEqual([
-      { method: "POST", url: "/api/sponsors/s1/users", body: { name: "Pat", email: "pat@acme.test", password: "longenough" } },
+      { method: "POST", url: "/api/sponsors/s1/users", body: { name: "Pat", email: "pat@acme.test", password: "longenough", role: "viewer" } },
       { method: "DELETE", url: "/api/sponsors/s1/users/u1" },
     ]);
   });

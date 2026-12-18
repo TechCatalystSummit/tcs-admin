@@ -70,7 +70,7 @@ const loginsKey = (sponsorId: string) => [...sponsorKeys.detail(sponsorId), "log
 export function useCreateSponsorLogin(sponsorId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (body: { name: string; email: string; password: string }) => {
+    mutationFn: async (body: { name: string; email: string; password: string; role: "admin" | "viewer" }) => {
       await apiFetch(`/api/sponsors/${sponsorId}/users`, { method: "POST", body });
     },
     onSuccess: (_d, { name }) => {

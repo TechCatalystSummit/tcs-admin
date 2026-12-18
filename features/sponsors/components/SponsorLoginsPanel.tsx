@@ -10,6 +10,13 @@ import { useState } from "react";
 import { useCreateSponsorLogin, useRemoveSponsorLogin } from "../api/mutations";
 import { useSponsorLogins } from "../api/queries";
 
+const ACCESS = {
+  admin: { label: "Full access", help: "Sees leads and analytics, and can send pitch decks." },
+  viewer: { label: "View only", help: "Sees leads and analytics; can't send anything." },
+} as const;
+type Access = keyof typeof ACCESS;
+const selectClass = "flex h-11 w-full rounded-xl border border-border bg-white px-3 text-sm text-ink";
+
 
 export function SponsorLoginsPanel({ sponsorId, sponsorName }: { sponsorId: string; sponsorName: string }) {
   const logins = useSponsorLogins(sponsorId);
@@ -19,10 +26,11 @@ export function SponsorLoginsPanel({ sponsorId, sponsorName }: { sponsorId: stri
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState<Access>("admin");
 
   const submit = () =>
     create.mutate(
-      { name: name.trim(), email: email.trim(), password },
+      { name: name.trim(), email: email.trim(), password, role },
       {
         onSuccess: () => {
           setName("");
@@ -63,6 +71,20 @@ export function SponsorLoginsPanel({ sponsorId, sponsorName }: { sponsorId: stri
                 maxLength={72}
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <div className="space-y-1.5">
+                <label htmlFor="sponsor-login-access" className="text-xs font-medium text-ink2">Access</label>
+                <select
+                  id="sponsor-login-access"
+                  className={selectClass}
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as Access)}
+                >
+                  {(Object.keys(ACCESS) as Access[]).map((r) => (
+                    <option key={r} value={r}>{ACCESS[r].label}</option>
+                  ))}
+                </select>
+                <p className="text-xs text-muted">{ACCESS[role].help}</p>
+              </div>
             </div>
             <p className="text-xs text-muted">
               Use an email that isn&rsquo;t already a member account. Share the password privately; they can change it
@@ -94,7 +116,7 @@ export function SponsorLoginsPanel({ sponsorId, sponsorName }: { sponsorId: stri
               <li key={l.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="min-w-0">
                   <p className="font-medium text-ink">
-                    {l.name}
+                    {l.name} <span className="ml-1 text-xs text-hint">{ACCESS[l.role]?.label ?? l.role}</span>
                   </p>
                   <p className="truncate text-muted">{l.email} · added {formatDate(l.createdAt)}</p>
                 </div>
