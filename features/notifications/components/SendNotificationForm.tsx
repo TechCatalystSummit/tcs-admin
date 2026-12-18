@@ -5,46 +5,51 @@ import { Card, CardContent, CardHeader } from "@/shared/components/ui/Card";
 import { Input } from "@/shared/components/ui/Input";
 import { SectionLabel } from "@/shared/components/ui/SectionLabel";
 import { Textarea } from "@/shared/components/ui/Textarea";
+import { showMutationError } from "@/shared/lib/api/handleApiError";
 import { useState } from "react";
-import { useNotificationsStore } from "../store/useNotificationsStore";
-import { NOTIFICATION_TYPE_LABELS, type NotificationAudience, type NotificationType } from "../types";
+import { useSendBroadcast } from "../api/mutations";
+import { resolveRecipients } from "../api/queries";
+import { AUDIENCE_LABELS, type NotificationAudience } from "../types";
 import { AudienceSelector } from "./AudienceSelector";
 
-const types: NotificationType[] = ["announcement", "event", "intro", "reminder", "promotion"];
-
 export function SendNotificationForm() {
-  const sendNotification = useNotificationsStore((s) => s.sendNotification);
-
-  const [type, setType] = useState<NotificationType>("announcement");
+  const send = useSendBroadcast();
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [audience, setAudience] = useState<NotificationAudience>("all");
   const [audienceDetail, setAudienceDetail] = useState("");
-  const [ctaLabel, setCtaLabel] = useState("");
-  const [ctaUrl, setCtaUrl] = useState("");
-  const [sent, setSent] = useState(false);
+  const [actionUrl, setActionUrl] = useState("");
+  const [resolving, setResolving] = useState(false);
 
-  const canSubmit = title.trim() && message.trim();
+  const canSubmit =
+    title.trim() && message.trim() && (audience === "all" || audienceDetail) && !resolving && !send.isPending;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
-    sendNotification({
-      type,
-      title: title.trim(),
-      message: message.trim(),
-      audience,
-      audienceDetail: audienceDetail.trim() || undefined,
-      ctaLabel: ctaLabel.trim() || undefined,
-      ctaUrl: ctaUrl.trim() || undefined,
-    });
-    setTitle("");
-    setMessage("");
-    setAudienceDetail("");
-    setCtaLabel("");
-    setCtaUrl("");
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+    setResolving(true);
+    let userIds: string[] | undefined;
+    try {
+      userIds = await resolveRecipients(audience, audienceDetail);
+    } catch (err) {
+      showMutationError(err);
+      return;
+    } finally {
+      setResolving(false);
+    }
+    const who = userIds ? `${userIds.length} member${userIds.length === 1 ? "" : "s"}` : "every approved member";
+    // Goes out as in-app, push and email: confirm before it reaches real inboxes.
+    if (!window.confirm(`Send "${title.trim()}" to ${who} (${AUDIENCE_LABELS[audience]})? Push and email go out immediately.`)) return;
+    send.mutate(
+      { userIds, title: title.trim(), body: message.trim(), actionUrl: actionUrl.trim() || undefined },
+      {
+        onSuccess: () => {
+          setTitle("");
+          setMessage("");
+          setActionUrl("");
+        },
+      },
+    );
   };
 
   return (
@@ -54,38 +59,25 @@ export function SendNotificationForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-ink2">Type</label>
-            <select
-              className="flex h-11 w-full rounded-xl border border-border bg-white px-4 text-sm"
-              value={type}
-              onChange={(e) => setType(e.target.value as NotificationType)}
-            >
-              {types.map((t) => (
-                <option key={t} value={t}>{NOTIFICATION_TYPE_LABELS[t]}</option>
-              ))}
-            </select>
-          </div>
-
           <AudienceSelector
             audience={audience}
             audienceDetail={audienceDetail}
             onAudienceChange={setAudience}
             onDetailChange={setAudienceDetail}
           />
-
-          <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
-          <Textarea label="Message" value={message} onChange={(e) => setMessage(e.target.value)} rows={4} required />
-
-          <div className="grid grid-cols-2 gap-4">
-            <Input label="CTA Label (optional)" value={ctaLabel} onChange={(e) => setCtaLabel(e.target.value)} />
-            <Input label="CTA URL (optional)" value={ctaUrl} onChange={(e) => setCtaUrl(e.target.value)} />
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Button type="submit" disabled={!canSubmit}>Send Notification</Button>
-            {sent && <span className="text-sm text-green">Notification sent!</span>}
-          </div>
+          <Input label="Title" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} required />
+          <Textarea label="Message" value={message} maxLength={2000} onChange={(e) => setMessage(e.target.value)} rows={4} required />
+          <Input
+            label="App link (optional)"
+            placeholder="/events/summit-2026"
+            value={actionUrl}
+            maxLength={500}
+            onChange={(e) => setActionUrl(e.target.value)}
+          />
+          <p className="text-xs text-muted">Delivered in the app, by push and by email.</p>
+          <Button type="submit" disabled={!canSubmit}>
+            {resolving ? "Finding recipients..." : send.isPending ? "Sending..." : "Send Notification"}
+          </Button>
         </form>
       </CardContent>
     </Card>

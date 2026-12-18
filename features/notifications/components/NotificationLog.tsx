@@ -1,73 +1,47 @@
 "use client";
 
 import { DataTable } from "@/shared/components/data-display/DataTable";
-import { Badge } from "@/shared/components/ui/Badge";
+import { QueryBoundary } from "@/shared/components/data-display/QueryBoundary";
 import { formatDateTime, formatPercent } from "@/shared/utils/formatters";
 import { type ColumnDef } from "@tanstack/react-table";
-import { useMemo } from "react";
-import { useNotificationsStore } from "../store/useNotificationsStore";
-import {
-  AUDIENCE_LABELS,
-  NOTIFICATION_TYPE_LABELS,
-  type NotificationRecord,
-} from "../types";
+import { useSentBroadcasts } from "../api/queries";
+import type { Broadcast } from "../types";
+
+const columns: ColumnDef<Broadcast>[] = [
+  {
+    accessorKey: "title",
+    header: "Title",
+    cell: ({ row }) => (
+      <div className="max-w-md">
+        <p className="font-medium">{row.original.title}</p>
+        {row.original.body && <p className="text-xs text-muted line-clamp-2">{row.original.body}</p>}
+      </div>
+    ),
+  },
+  { accessorKey: "actionUrl", header: "Link", cell: ({ row }) => row.original.actionUrl ?? "—" },
+  { accessorKey: "sentAt", header: "Sent At", cell: ({ row }) => formatDateTime(row.original.sentAt) },
+  { accessorKey: "recipientCount", header: "Recipients" },
+  {
+    id: "readRate",
+    header: "Read in app",
+    accessorFn: (b) => b.readCount / b.recipientCount,
+    cell: ({ row }) => formatPercent(row.original.readCount / row.original.recipientCount),
+  },
+];
 
 export function NotificationLog() {
-  const notifications = useNotificationsStore((s) => s.notifications);
-
-  const columns = useMemo<ColumnDef<NotificationRecord>[]>(
-    () => [
-      {
-        accessorKey: "type",
-        header: "Type",
-        cell: ({ row }) => (
-          <Badge variant="gradient">{NOTIFICATION_TYPE_LABELS[row.original.type]}</Badge>
-        ),
-      },
-      { accessorKey: "title", header: "Title" },
-      {
-        accessorKey: "audience",
-        header: "Audience",
-        cell: ({ row }) => (
-          <div>
-            <p className="text-sm">{AUDIENCE_LABELS[row.original.audience]}</p>
-            {row.original.audienceDetail && (
-              <p className="text-xs text-muted">{row.original.audienceDetail}</p>
-            )}
-          </div>
-        ),
-      },
-      {
-        accessorKey: "status",
-        header: "Status",
-        cell: ({ row }) => (
-          <Badge
-            variant={row.original.status === "sent" ? "status" : "default"}
-            className={
-              row.original.status === "scheduled"
-                ? "bg-orange-l text-orange border-orange/20"
-                : undefined
-            }
-          >
-            {row.original.status.charAt(0).toUpperCase() + row.original.status.slice(1)}
-          </Badge>
-        ),
-      },
-      {
-        accessorKey: "sentAt",
-        header: "Sent At",
-        cell: ({ row }) => row.original.sentAt ? formatDateTime(row.original.sentAt) : "—",
-      },
-      { accessorKey: "recipientCount", header: "Recipients" },
-      {
-        accessorKey: "openRate",
-        header: "Open Rate",
-        cell: ({ row }) =>
-          row.original.openRate != null ? formatPercent(row.original.openRate) : "—",
-      },
-    ],
-    [],
+  const { data, isLoading, isError, error, refetch } = useSentBroadcasts();
+  return (
+    <QueryBoundary
+      isLoading={isLoading}
+      isError={isError}
+      error={error}
+      onRetry={() => void refetch()}
+      isEmpty={!isLoading && !isError && (data ?? []).length === 0}
+      emptyTitle="Nothing sent yet"
+      emptyDescription="Broadcasts you send appear here."
+    >
+      <DataTable columns={columns} data={data ?? []} pageSize={10} />
+    </QueryBoundary>
   );
-
-  return <DataTable columns={columns} data={notifications} pageSize={10} />;
 }

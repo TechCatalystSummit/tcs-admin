@@ -1,11 +1,8 @@
 # Phase 2 — Deferred Modules
 
-These admin modules remain on mock data until the corresponding tcs-api sprints ship.
-
-| Module | Admin routes | API status | Planned tcs-api sprint |
-|--------|--------------|------------|------------------------|
-| Notifications | `/notifications` | No REST endpoints | S16 — notifications API |
-| Outreach | `/outreach/*` | No REST endpoints | S18–S19 — outreach CRM & sequences |
+All admin modules now talk to tcs-api. Notifications (Dec 2026) sends through
+`POST /api/notifications/send` and reads history from `GET /api/notifications/admin/sent`;
+Outreach is wired to `/api/outreach/*`.
 
 ## What exists today
 
@@ -14,24 +11,6 @@ These admin modules remain on mock data until the corresponding tcs-api sprints 
 - Analytics page KPIs, charts, funnel, top events: `GET /api/analytics/summary` (wired with S20)
 - Outcome log on `/analytics`: `GET /api/outcomes`
 - Pending approvals widget: `GET /api/members/pending` (separate query from dashboard stats)
-
-## Required endpoints (for API team)
-
-### Notifications (S16)
-
-- `GET /api/notifications` — admin broadcast log
-- `POST /api/notifications` — send push/email to segment
-
-### Outreach (S18–S19)
-
-- `GET/POST /api/outreach/leads`
-- `GET/POST /api/outreach/sequences`
-- `GET/POST /api/outreach/templates`
-- `GET/POST /api/outreach/decks`
-
-## UI behavior
-
-Pages for deferred modules display `MockDataBanner` until APIs are available.
 
 ## Partial gaps (Phase 2b)
 

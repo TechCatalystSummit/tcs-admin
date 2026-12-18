@@ -1,45 +1,22 @@
-export type NotificationType = "announcement" | "event" | "intro" | "reminder" | "promotion";
+export type NotificationAudience = "all" | "tier" | "event" | "member";
 
-export type NotificationAudience =
-  | "all"
-  | "tier"
-  | "event"
-  | "member";
-
-export type NotificationStatus = "sent" | "scheduled" | "draft" | "failed";
-
-export interface NotificationRecord {
-  id: string;
-  type: NotificationType;
+/** One admin broadcast, as GET /api/notifications/admin/sent rebuilds it. */
+export interface Broadcast {
   title: string;
-  message: string;
-  audience: NotificationAudience;
-  audienceDetail?: string;
-  ctaLabel?: string;
-  ctaUrl?: string;
-  status: NotificationStatus;
-  sentAt?: string;
+  body: string | null;
+  actionUrl: string | null;
+  sentAt: string;
   recipientCount: number;
-  openRate?: number;
+  readCount: number;
 }
 
-export interface SendNotificationInput {
-  type: NotificationType;
+export interface SendBroadcastInput {
+  /** Omitted = every approved member (resolved by the API). */
+  userIds?: string[];
   title: string;
-  message: string;
-  audience: NotificationAudience;
-  audienceDetail?: string;
-  ctaLabel?: string;
-  ctaUrl?: string;
+  body: string;
+  actionUrl?: string;
 }
-
-export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
-  announcement: "Announcement",
-  event: "Event",
-  intro: "Intro",
-  reminder: "Reminder",
-  promotion: "Promotion",
-};
 
 export const AUDIENCE_LABELS: Record<NotificationAudience, string> = {
   all: "All Members",

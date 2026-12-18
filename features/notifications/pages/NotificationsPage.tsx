@@ -1,4 +1,3 @@
-import { MockDataBanner } from "@/shared/components/MockDataBanner";
 import { PageHeader } from "@/shared/components/layout/PageHeader";
 import { SectionLabel } from "@/shared/components/ui/SectionLabel";
 import { NotificationLog } from "../components/NotificationLog";
@@ -9,9 +8,8 @@ export default function NotificationsPage() {
     <>
       <PageHeader
         title="Notifications"
-        subtitle="Send and manage platform notifications"
+        subtitle="Message members in the app, by push and by email"
       />
-      <MockDataBanner module="Notifications" apiSprint="tcs-api S16" />
       <div className="space-y-8">
         <SendNotificationForm />
         <section className="space-y-4">

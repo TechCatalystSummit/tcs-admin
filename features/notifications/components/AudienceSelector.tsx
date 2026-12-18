@@ -1,7 +1,10 @@
 "use client";
 
 import { TIERS } from "@/core/constants/tiers";
+import { useAdminEvents } from "@/features/events/api/queries";
+import { useMembersList } from "@/features/members/api/queries";
 import { cn } from "@/shared/utils/cn";
+import { formatDate } from "@/shared/utils/formatters";
 import type { NotificationAudience } from "../types";
 import { AUDIENCE_LABELS } from "../types";
 
@@ -12,13 +15,18 @@ interface AudienceSelectorProps {
   onDetailChange: (detail: string) => void;
 }
 
+const selectClass = "flex h-11 w-full rounded-xl border border-border bg-white px-4 text-sm";
+const audiences: NotificationAudience[] = ["all", "tier", "event", "member"];
+
 export function AudienceSelector({
   audience,
   audienceDetail,
   onAudienceChange,
   onDetailChange,
 }: AudienceSelectorProps) {
-  const audiences: NotificationAudience[] = ["all", "tier", "event", "member"];
+  const events = useAdminEvents();
+  // shortcut: picker lists the newest 200 members (API max per page); add search if that runs out.
+  const members = useMembersList({ perPage: 200 });
 
   return (
     <div className="space-y-4">
@@ -29,7 +37,11 @@ export function AudienceSelector({
             <button
               key={a}
               type="button"
-              onClick={() => onAudienceChange(a)}
+              aria-pressed={audience === a}
+              onClick={() => {
+                onAudienceChange(a);
+                onDetailChange("");
+              }}
               className={cn(
                 "rounded-xl border px-4 py-3 text-sm font-medium text-left transition-colors",
                 audience === a
@@ -45,15 +57,11 @@ export function AudienceSelector({
 
       {audience === "tier" && (
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-ink2">Select Tier</label>
-          <select
-            className="flex h-11 w-full rounded-xl border border-border bg-white px-4 text-sm"
-            value={audienceDetail}
-            onChange={(e) => onDetailChange(e.target.value)}
-          >
+          <label htmlFor="audience-tier" className="text-xs font-medium text-ink2">Tier</label>
+          <select id="audience-tier" className={selectClass} value={audienceDetail} onChange={(e) => onDetailChange(e.target.value)}>
             <option value="">Choose tier...</option>
             {TIERS.map((tier) => (
-              <option key={tier.id} value={tier.label}>{tier.label}</option>
+              <option key={tier.id} value={tier.id}>{tier.label}</option>
             ))}
           </select>
         </div>
@@ -61,31 +69,31 @@ export function AudienceSelector({
 
       {audience === "event" && (
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-ink2">Select Event</label>
-          <select
-            className="flex h-11 w-full rounded-xl border border-border bg-white px-4 text-sm"
-            value={audienceDetail}
-            onChange={(e) => onDetailChange(e.target.value)}
-          >
-            <option value="">Choose event...</option>
-            <option value="TCS Summit 2026">TCS Summit 2026</option>
-            <option value="TCS Miami 2026">TCS Miami 2026</option>
-            <option value="TCS Austin 2026">TCS Austin 2026</option>
-            <option value="TCS Denver 2026">TCS Denver 2026</option>
+          <label htmlFor="audience-event" className="text-xs font-medium text-ink2">
+            Event (everyone with a confirmed or waitlisted RSVP)
+          </label>
+          <select id="audience-event" className={selectClass} value={audienceDetail} onChange={(e) => onDetailChange(e.target.value)}>
+            <option value="">{events.isLoading ? "Loading events..." : "Choose event..."}</option>
+            {(events.data?.events ?? []).map((ev) => (
+              <option key={ev.id} value={ev.id}>
+                {ev.title} · {formatDate(ev.startDate)}
+              </option>
+            ))}
           </select>
         </div>
       )}
 
       {audience === "member" && (
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-ink2">Member Name</label>
-          <input
-            type="text"
-            placeholder="Search member..."
-            className="flex h-11 w-full rounded-xl border border-border bg-white px-4 text-sm"
-            value={audienceDetail}
-            onChange={(e) => onDetailChange(e.target.value)}
-          />
+          <label htmlFor="audience-member" className="text-xs font-medium text-ink2">Member</label>
+          <select id="audience-member" className={selectClass} value={audienceDetail} onChange={(e) => onDetailChange(e.target.value)}>
+            <option value="">{members.isLoading ? "Loading members..." : "Choose member..."}</option>
+            {(members.data?.members ?? []).map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}{m.company ? ` · ${m.company}` : ""}
+              </option>
+            ))}
+          </select>
         </div>
       )}
     </div>

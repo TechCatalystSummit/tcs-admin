@@ -184,6 +184,14 @@ export const handlers = [
   http.get(`${API}/api/tech-trust/admin/pending-reviews`, () =>
     HttpResponse.json({ success: true, data: [] }),
   ),
+  http.get(`${API}/api/notifications/admin/sent`, () =>
+    HttpResponse.json({
+      success: true,
+      data: [
+        { title: "Doors open", body: "See you at 6", actionUrl: null, sentAt: "2026-12-10T10:00:00.000Z", recipientCount: 4, readCount: 1 },
+      ],
+    }),
+  ),
 ];
 
 export const server = setupServer(...handlers);
