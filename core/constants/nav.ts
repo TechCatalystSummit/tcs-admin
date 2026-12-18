@@ -9,6 +9,7 @@ import {
   QrCode,
   Send,
   ShieldCheck,
+  UserCog,
   Users,
   UtensilsCrossed,
   Video,
@@ -27,6 +28,8 @@ export interface NavItem {
   icon: LucideIcon;
   badge?: string | null;
   children?: NavChild[];
+  /** Hidden from staff without the super_admin role. */
+  superAdminOnly?: boolean;
 }
 
 export const navItems: NavItem[] = [
@@ -118,5 +121,12 @@ export const navItems: NavItem[] = [
     href: "/analytics",
     icon: BarChart3,
     badge: null,
+  },
+  {
+    label: "Staff",
+    href: "/staff",
+    icon: UserCog,
+    badge: null,
+    superAdminOnly: true,
   },
 ];
