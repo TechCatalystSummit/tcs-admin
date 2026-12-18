@@ -14,6 +14,7 @@ import { useSponsor, useSponsorOffers } from "../api/queries";
 import { SponsorFormModal } from "../components/SponsorFormModal";
 import { SponsorKPIRow } from "../components/SponsorKPIRow";
 import { SponsorLeadsPanel } from "../components/SponsorLeadsPanel";
+import { SponsorLoginsPanel } from "../components/SponsorLoginsPanel";
 import { SponsorStatusBadge, SponsorTierBadge } from "../components/SponsorStatusBadge";
 
 export default function SponsorDetailPage({ sponsorId }: { sponsorId: string }) {
@@ -139,6 +140,9 @@ export default function SponsorDetailPage({ sponsorId }: { sponsorId: string }) 
           ))}
         </ul>
       )}
+
+      <SectionLabel className="mb-3">Portal logins</SectionLabel>
+      <SponsorLoginsPanel sponsorId={sponsorId} sponsorName={sponsor.name} />
 
       <SectionLabel className="mb-3">Leads</SectionLabel>
       <SponsorLeadsPanel leads={sponsor.leads} />

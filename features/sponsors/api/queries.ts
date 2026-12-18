@@ -59,3 +59,19 @@ export function useSponsorOffers(id: string | null | undefined) {
     enabled: Boolean(id),
   });
 }
+
+export type SponsorLogin = {
+  id: string;
+  name: string;
+  email: string;
+  role: "admin" | "viewer";
+  createdAt: string;
+};
+
+/** Sponsor portal logins (GET /api/sponsors/:id/users). */
+export function useSponsorLogins(sponsorId: string) {
+  return useQuery({
+    queryKey: [...sponsorKeys.detail(sponsorId), "logins"],
+    queryFn: async () => (await apiFetch<SponsorLogin[]>(`/api/sponsors/${sponsorId}/users`)).data,
+  });
+}

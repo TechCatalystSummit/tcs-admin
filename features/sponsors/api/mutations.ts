@@ -63,3 +63,35 @@ export function useDeleteSponsor() {
     onError: showMutationError,
   });
 }
+
+const loginsKey = (sponsorId: string) => [...sponsorKeys.detail(sponsorId), "logins"];
+
+/** New sponsor portal login (POST /api/sponsors/:id/users). */
+export function useCreateSponsorLogin(sponsorId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: { name: string; email: string; password: string }) => {
+      await apiFetch(`/api/sponsors/${sponsorId}/users`, { method: "POST", body });
+    },
+    onSuccess: (_d, { name }) => {
+      void qc.invalidateQueries({ queryKey: loginsKey(sponsorId) });
+      toast.success(`${name} can now sign in to the sponsor portal`);
+    },
+    onError: showMutationError,
+  });
+}
+
+/** Removes portal access; the API suspends the account rather than deleting it. */
+export function useRemoveSponsorLogin(sponsorId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; name: string }) => {
+      await apiFetch(`/api/sponsors/${sponsorId}/users/${id}`, { method: "DELETE" });
+    },
+    onSuccess: (_d, { name }) => {
+      void qc.invalidateQueries({ queryKey: loginsKey(sponsorId) });
+      toast.success(`${name} can no longer sign in`);
+    },
+    onError: showMutationError,
+  });
+}
