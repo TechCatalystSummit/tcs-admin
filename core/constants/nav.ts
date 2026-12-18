@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   QrCode,
   Send,
+  ShieldCheck,
   Users,
   UtensilsCrossed,
   Video,
@@ -61,6 +62,12 @@ export const navItems: NavItem[] = [
     label: "Intros",
     href: "/intros",
     icon: ArrowLeftRight,
+    badge: null,
+  },
+  {
+    label: "Moderation",
+    href: "/moderation",
+    icon: ShieldCheck,
     badge: null,
   },
   {

@@ -165,6 +165,25 @@ export const handlers = [
       meta: { page: 1, perPage: 25, total: 1 },
     }),
   ),
+  http.get(`${API}/api/opportunities/admin/pending`, () =>
+    HttpResponse.json({
+      success: true,
+      data: [
+        {
+          id: "o1",
+          type: "board_role",
+          title: "Board seat at Helix",
+          description: "Looking for an independent director.",
+          isAnonymous: false,
+          createdAt: "2026-12-01T10:00:00.000Z",
+          posterProfile: { id: "u1", fullName: "Jane Doe", title: "CEO", company: "Helix", avatarUrl: null },
+        },
+      ],
+    }),
+  ),
+  http.get(`${API}/api/tech-trust/admin/pending-reviews`, () =>
+    HttpResponse.json({ success: true, data: [] }),
+  ),
 ];
 
 export const server = setupServer(...handlers);
